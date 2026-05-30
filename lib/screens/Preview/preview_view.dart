@@ -70,34 +70,34 @@ class _PreviewViewState extends State<PreviewView> {
                     child: Column(
                       children: [
                         _buildInfoRow(
-  Icons.assignment,
-  "title".tr(),
-  widget.surveyinfo['name']?.toString() ?? "n/a",
-),
+                          Icons.assignment,
+                          "title".tr(),
+                          widget.surveyinfo['name']?.toString() ?? "n/a",
+                        ),
 
-Divider(),
+                        Divider(),
 
-_buildInfoRow(
-  Icons.calendar_today,
-  "date_created".tr(),
-  widget.surveyinfo['startdate'] ?? "n/a",
-),
+                        _buildInfoRow(
+                          Icons.calendar_today,
+                          "date_created".tr(),
+                          widget.surveyinfo['startdate'] ?? "n/a",
+                        ),
 
-Divider(),
+                        Divider(),
 
-_buildInfoRow(
-  Icons.stars,
-  "points_per_response".tr(),
-  widget.surveyinfo['points']?.toString() ?? "n/a",
-),
+                        _buildInfoRow(
+                          Icons.stars,
+                          "points_per_response".tr(),
+                          widget.surveyinfo['points']?.toString() ?? "n/a",
+                        ),
 
-Divider(),
+                        Divider(),
 
-_buildInfoRow(
-  Icons.vpn_key,
-  "survey_token".tr(),
-  widget.surveyinfo['token'] ?? "n/a",
-),
+                        _buildInfoRow(
+                          Icons.vpn_key,
+                          "survey_token".tr(),
+                          widget.surveyinfo['token'] ?? "n/a",
+                        ),
                       ],
                     ),
                   ),
@@ -150,58 +150,54 @@ _buildInfoRow(
     );
   }
 
-Widget _buildInfoRow(IconData icon, String label, String value) {
-  return Padding(
-    padding: EdgeInsets.symmetric(vertical: 6.h),
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        /// Icon
-        Icon(
-          icon,
-          size: 20,
-          color: AppGreen,
-        ),
+  Widget _buildInfoRow(IconData icon, String label, String value) {
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: 6.h),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          /// Icon
+          Icon(icon, size: 20, color: AppGreen),
 
-        SizedBox(width: 8.w),
+          SizedBox(width: 8.w),
 
-        /// Vertical divider
-        Container(
-          height: 36.h,
-          width: 1,
-          color: const Color.fromARGB(120, 158, 158, 158),
-        ),
-
-        SizedBox(width: 10.w),
-
-        /// Text section
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                label,
-                style: const TextStyle(
-                  fontWeight: FontWeight.normal,
-                  fontSize: 13,
-                  color: AppGreen,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                value,
-                style: const TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 15,
-                  color: AppGreen,
-                ),
-              ),
-            ],
+          /// Vertical divider
+          Container(
+            height: 36.h,
+            width: 1,
+            color: const Color.fromARGB(120, 158, 158, 158),
           ),
-        ),
-      ],
-    ),
-  );
-}
+
+          SizedBox(width: 10.w),
+
+          /// Text section
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  label,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.normal,
+                    fontSize: 13,
+                    color: AppGreen,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  value,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 15,
+                    color: AppGreen,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }

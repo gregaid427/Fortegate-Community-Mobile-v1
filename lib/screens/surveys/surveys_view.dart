@@ -74,8 +74,8 @@ class _SurveysViewState extends State<SurveysView>
                         TabBar(
                           controller: _tabController,
                           tabs: [
-                            Tab(text: 'ongoing'.tr()),
                             Tab(text: 'new'.tr()),
+                            Tab(text: 'completed'.tr()),
                           ],
                         ),
                         Expanded(
@@ -83,10 +83,10 @@ class _SurveysViewState extends State<SurveysView>
                             controller: _tabController,
                             children: [
                               CompletedSurveys(
-                                apiData: appProvider!.allSurveys,
+                                apiData: appProvider!.newSurveys,
                               ),
                               PendingSurveys(
-                                apiData: appProvider.newSurveys,
+                                apiData: appProvider.completedSurveys,
                               ),
                             ],
                           ),
@@ -142,7 +142,7 @@ class PendingSurveys extends StatelessWidget {
                     return _SurveyCard(
                       survey: survey,
                       color: const Color.fromARGB(255, 230, 126, 115),
-                      showChevron: true,
+                      showChevron: false,
                     );
                   },
                 ),
@@ -190,7 +190,7 @@ class CompletedSurveys extends StatelessWidget {
                     return _SurveyCard(
                       survey: survey,
                       color: const Color.fromARGB(255, 31, 77, 0),
-                      showChevron: false,
+                      showChevron: true,
                     );
                   },
                 ),
@@ -215,10 +215,12 @@ class _SurveyCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
-        Navigator.push(
+         if (showChevron) {
+Navigator.push(
           context,
           SlideTransition2(PreviewView(surveyinfo: survey)),
         );
+         }  
       },
       child: Container(
         margin: const EdgeInsets.symmetric(vertical: 2),

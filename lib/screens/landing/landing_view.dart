@@ -104,13 +104,13 @@ class _LandingViewState extends State<LandingView> {
                             children: [
                               LandingContainer(
                                 text1: 'surveys'.tr(),
-                                text2: 'ongoing'.tr(),
-                                val: appProvider.allSurveys.length.toString(),
+                                text2: 'new'.tr(),
+                                val: appProvider.newSurveys.length.toString(),
                               ),
                               LandingContainer(
                                 text2: 'surveys'.tr(),
-                                text1: 'new'.tr(),
-                                val: appProvider.newSurveys.length.toString(),
+                                text1: 'completed'.tr(),
+                                val: appProvider.completedSurveys.length.toString(),
                               ),
                               LandingContainer(
                                 text1: 'points'.tr(),

@@ -174,7 +174,7 @@ class AppProvider extends ChangeNotifier {
     if (_userId == null) return;
 
     final result = await ApiService.instance.survey.getAllSurveys(_userId!);
-
+    print(result);
     if (result['data'] == null) {
       _allSurveys = [];
     } else {
@@ -184,20 +184,20 @@ class AppProvider extends ChangeNotifier {
 
       _newSurveys = _allSurveys
           .where((s) =>
-              s['completed'] == 'N' &&
+             
               s['responses_count'] == 0 &&
               s['active'] == 'Y')
           .toList();
 
       _completedSurveys = _allSurveys
-          .where((s) => s['responses_count'] != 0)
+          .where((s) => s['responses_count'] > 0)
           .toList();
 
       _ongoingSurveys = _allSurveys
           .where((s) =>
-              s['completed'] == 'N' &&
+           
               s['active'] != 'N' &&
-              s['responses_count'] > 0)
+              s['responses_count'] == 0)
           .toList();
 
       debugPrint('✅ Surveys loaded: ${_allSurveys.length}');

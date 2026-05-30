@@ -16,8 +16,6 @@ class StorageHelper {
 
   /// Generic read/write
   static Future<void> write(String key, String value) async {
-    print('writinggggggggggggggggggggggggggggggggggggggggggggg');
-    print(value);
     await _storage.write(key: key, value: value);
   }
 
