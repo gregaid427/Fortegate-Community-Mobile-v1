@@ -15,7 +15,7 @@ plugins {
 }
 
 android {
-    namespace = "com.fortegate.community"
+    namespace = "com.fortegate.communityapp"
     compileSdk = 36
     compileOptions {
         isCoreLibraryDesugaringEnabled = true
@@ -29,7 +29,7 @@ android {
         }
     }
     defaultConfig {
-        applicationId = "com.fortegate.community"
+        applicationId = "com.fortegate.communityapp"
         minSdk = flutter.minSdkVersion
         targetSdk = 36
         versionCode = 1

@@ -7,9 +7,9 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:20242132959:android:8cf508d28a2cb47d6f9e6a",
+        "mobilesdk_app_id": "1:20242132959:android:0ebb1eca2bedac5d6f9e6a",
         "android_client_info": {
-          "package_name": "com.fortegate.community"
+          "package_name": "com.fortegate.communityapp"
         }
       },
       "oauth_client": [],
