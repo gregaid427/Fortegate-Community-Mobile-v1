@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  :root{
+    --green:#107a64; --green-d:#0a5546; --green-dd:#073d33; --mint:#e6f4ef;
+    --orange:#ff7643; --amber:#ffa53e; --ink:#17302a; --muted:#6b7f79; --bg:#f4f7f6; --line:#e3ebe8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1280px;height:720px;overflow:hidden}
+  body{font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif;color:#fff;
+    background:radial-gradient(1200px 700px at 85% 110%, #1c9a7f 0%, transparent 60%),
+               radial-gradient(900px 600px at -10% -20%, #0d6b58 0%, transparent 60%),
+               linear-gradient(135deg,var(--green) 0%,var(--green-d) 55%,var(--green-dd) 100%);
+    position:relative}
+  .blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.12;background:#fff}
+  .slide{display:none;width:100%;height:100%;position:relative}
+  .slide.on{display:flex;align-items:center}
+  .copy{width:500px;padding-left:72px;position:relative;z-index:2}
+  .tag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
+    padding:7px 14px;border-radius:999px;font-size:14px;font-weight:600;letter-spacing:.3px}
+  .tag i{width:8px;height:8px;border-radius:50%;background:var(--amber);display:block}
+  h1{font-size:50px;line-height:1.06;font-weight:700;letter-spacing:-1px;margin:22px 0 18px}
+  h1 em{font-style:normal;color:var(--amber)}
+  p.sub{font-size:20px;line-height:1.5;color:rgba(255,255,255,.86);max-width:400px}
+  .ticks{margin-top:26px;display:grid;gap:12px}
+  .ticks div{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:600}
+  .ticks b{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;flex:none}
+  .logo{position:absolute;left:72px;bottom:44px;background:#fff;border-radius:14px;padding:10px 18px;display:flex;align-items:center;gap:10px;z-index:2;
+    box-shadow:0 8px 24px rgba(0,0,0,.18)}
+  .logo .mark{width:150px;height:40px;background:url("../../assets/icons/logo.png") center/100% auto no-repeat}
+  .logo span{background:var(--green);color:#fff;font-size:11px;font-weight:700;letter-spacing:1.5px;padding:4px 8px;border-radius:5px}
+
+  /* tablet device */
+  .device{position:absolute;right:56px;top:50%;transform:translateY(-50%) rotate(-2deg);width:700px;height:470px;border-radius:34px;
+    background:#121816;padding:16px;box-shadow:0 40px 80px rgba(0,0,0,.35),0 0 0 2px #2a3330 inset;z-index:1}
+  .device:after{content:"";position:absolute;left:50%;top:7px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#2c3532}
+  .screen{width:100%;height:100%;border-radius:20px;background:var(--bg);overflow:hidden;color:var(--ink);display:flex;flex-direction:column}
+  .bar{height:52px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 20px;flex:none}
+  .bar .t{font-weight:700;font-size:16px}
+  .bar .av{width:30px;height:30px;border-radius:50%;background:var(--mint);color:var(--green);display:grid;place-items:center;font-size:12px;font-weight:700}
+  .body{flex:1;padding:16px 20px;display:grid;gap:12px;align-content:start}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+  .muted{color:var(--muted);font-size:12px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .stat .n{font-size:26px;font-weight:700;margin-top:4px}
+  .pill{font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;display:inline-block}
+  .p-or{background:#ffece3;color:#d9582a}.p-gr{background:var(--mint);color:var(--green)}.p-am{background:#fff3e0;color:#c97a12}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .prog{height:6px;border-radius:6px;background:#edf1ef;overflow:hidden;margin-top:8px}.prog i{display:block;height:100%;background:var(--green);border-radius:6px}
+  .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none}
+  .btn{background:var(--green);color:#fff;font-size:12px;font-weight:700;padding:8px 14px;border-radius:9px}
+  .float{position:absolute;z-index:3;background:#fff;color:var(--ink);border-radius:16px;padding:12px 16px;box-shadow:0 18px 40px rgba(0,0,0,.25);display:flex;align-items:center;gap:12px}
+  .float .big{font-size:20px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="blob" style="width:420px;height:420px;left:-140px;bottom:-200px"></div>
+<div class="blob" style="width:260px;height:260px;right:380px;top:-150px"></div>
+
+<!-- 1. Hero / dashboard -->
+<section class="slide" id="s1">
+  <div class="copy">
+    <div class="tag"><i></i>Fortegate Community</div>
+    <h1>Your opinion,<br><em>rewarded.</em></h1>
+    <p class="sub">Take surveys, join focus groups and earn points, all in one app.</p>
+    <div class="ticks">
+      <div><b>✓</b>Quick sign-up with your phone</div>
+      <div><b>✓</b>Available in English &amp; French</div>
+    </div>
+  </div>
+  <div class="device"><div class="screen">
+    <div class="bar"><div class="t">Hello, Ama</div><div class="av">AM</div></div>
+    <div class="body">
+      <div class="card" style="background:linear-gradient(120deg,#107a64,#0a5546);color:#fff;border:0">
+        <div class="row"><div><div style="font-size:12px;opacity:.8">Points earned</div><div style="font-size:30px;font-weight:700">1,250</div></div>
+        <div class="pill" style="background:rgba(255,255,255,.18);color:#fff">Ranking #12</div></div>
+      </div>
+      <div class="stats">
+        <div class="card stat"><div class="muted">Total surveys</div><div class="n">24</div></div>
+        <div class="card stat"><div class="muted">Ongoing</div><div class="n" style="color:var(--orange)">3</div></div>
+        <div class="card stat"><div class="muted">Completed</div><div class="n" style="color:var(--green)">21</div></div>
+      </div>
+      <div class="card"><div class="row"><div><div style="font-weight:700;font-size:14px">Shopping habits 2027</div><div class="muted">8 min · 40 questions</div></div><span class="pill p-or">New</span></div></div>
+      <div class="card"><div class="row"><div><div style="font-weight:700;font-size:14px">Mobile money &amp; payments</div><div class="muted">5 min · 22 questions</div></div><span class="pill p-am">62% done</span></div>
+        <div class="prog"><i style="width:62%"></i></div></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 2. Surveys -->
+<section class="slide" id="s2">
+  <div class="copy">
+    <div class="tag"><i></i>Surveys</div>
+    <h1>Surveys<br><em>matched to you.</em></h1>
+    <p class="sub">Answer a short profile once and get surveys that fit your interests.</p>
+    <div class="ticks">
+      <div><b>✓</b>See new, ongoing &amp; completed</div>
+      <div><b>✓</b>Earn points for every response</div>
+    </div>
+  </div>
+  <div class="device"><div class="screen">
+    <div class="bar"><div class="t">Surveys</div><div class="row" style="gap:8px"><span class="pill p-gr">New 4</span><span class="pill p-am">Ongoing 3</span></div></div>
+    <div class="body">
+      <div class="card"><div class="row"><div class="row" style="gap:12px;justify-content:flex-start"><div class="ic" style="background:#ffece3">🛒</div><div><div style="font-weight:700;font-size:14px">Shopping habits 2027</div><div class="muted">8 min · 40 questions</div></div></div><div class="btn">Start</div></div></div>
+      <div class="card"><div class="row"><div class="row" style="gap:12px;justify-content:flex-start"><div class="ic" style="background:var(--mint)">📱</div><div><div style="font-weight:700;font-size:14px">Mobile money &amp; payments</div><div class="muted">5 min · 22 questions</div></div></div><span class="pill p-am">62% done</span></div>
+        <div class="prog"><i style="width:62%"></i></div></div>
+      <div class="card"><div class="row"><div class="row" style="gap:12px;justify-content:flex-start"><div class="ic" style="background:#fff3e0">🎬</div><div><div style="font-weight:700;font-size:14px">Streaming &amp; entertainment</div><div class="muted">6 min · 30 questions</div></div></div><div class="btn">Start</div></div></div>
+      <div class="card"><div class="row"><div class="row" style="gap:12px;justify-content:flex-start"><div class="ic" style="background:#e8eefc">🥤</div><div><div style="font-weight:700;font-size:14px">Beverage taste test</div><div class="muted">Completed</div></div></div><span class="pill p-gr">+50 pts</span></div></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 3. Focus groups -->
+<section class="slide" id="s3">
+  <div class="copy">
+    <div class="tag"><i></i>Focus groups</div>
+    <h1>Join live<br><em>focus groups.</em></h1>
+    <p class="sub">Share your views in online group discussions, right from the app.</p>
+    <div class="ticks">
+      <div><b>✓</b>Get notified when a session starts</div>
+      <div><b>✓</b>One tap to join the call</div>
+    </div>
+  </div>
+  <div class="device"><div class="screen" style="background:#0f1715">
+    <div class="bar" style="background:#16211e;border-color:#22302c;color:#fff"><div class="t">Focus group · Session 3</div><span class="pill" style="background:#ff3b30;color:#fff">● LIVE</span></div>
+    <div class="body" style="grid-template-columns:repeat(3,1fr);gap:10px;padding:14px">
+      <div style="height:150px;border-radius:12px;background:linear-gradient(135deg,#1c6e5d,#0f4a3e);display:grid;place-items:center;outline:2px solid var(--amber)"><div style="width:58px;height:58px;border-radius:50%;background:#fff;color:var(--green);display:grid;place-items:center;font-weight:700;font-size:20px">AM</div></div>
+      <div style="height:150px;border-radius:12px;background:linear-gradient(135deg,#3b4f8f,#25335f);display:grid;place-items:center"><div style="width:58px;height:58px;border-radius:50%;background:#fff;color:#324bcd;display:grid;place-items:center;font-weight:700;font-size:20px">KO</div></div>
+      <div style="height:150px;border-radius:12px;background:linear-gradient(135deg,#8f4a2e,#5e2f1d);display:grid;place-items:center"><div style="width:58px;height:58px;border-radius:50%;background:#fff;color:#d9582a;display:grid;place-items:center;font-weight:700;font-size:20px">EB</div></div>
+      <div style="height:150px;border-radius:12px;background:linear-gradient(135deg,#6b5a1d,#43380f);display:grid;place-items:center"><div style="width:58px;height:58px;border-radius:50%;background:#fff;color:#c97a12;display:grid;place-items:center;font-weight:700;font-size:20px">YA</div></div>
+      <div style="height:150px;border-radius:12px;background:linear-gradient(135deg,#4d2f6b,#2f1b43);display:grid;place-items:center"><div style="width:58px;height:58px;border-radius:50%;background:#fff;color:#6b3fa0;display:grid;place-items:center;font-weight:700;font-size:20px">FM</div></div>
+      <div style="height:150px;border-radius:12px;background:linear-gradient(135deg,#2e6b6b,#1b4343);display:grid;place-items:center"><div style="width:58px;height:58px;border-radius:50%;background:#fff;color:#1e7b7b;display:grid;place-items:center;font-weight:700;font-size:20px">KD</div></div>
+      <div style="grid-column:1/-1;display:flex;justify-content:center;gap:14px;margin-top:6px">
+        <div style="width:46px;height:46px;border-radius:50%;background:#22302c;display:grid;place-items:center">🎙️</div>
+        <div style="width:46px;height:46px;border-radius:50%;background:#22302c;display:grid;place-items:center">📷</div>
+        <div style="width:46px;height:46px;border-radius:50%;background:#ff3b30;display:grid;place-items:center">📞</div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 4. Points -->
+<section class="slide" id="s4">
+  <div class="copy">
+    <div class="tag"><i></i>Rewards</div>
+    <h1>Earn points.<br><em>Climb the ranks.</em></h1>
+    <p class="sub">Track every point you earn and see how you rank in the community.</p>
+    <div class="ticks">
+      <div><b>✓</b>Points for every completed survey</div>
+      <div><b>✓</b>Full history in one place</div>
+    </div>
+  </div>
+  <div class="device"><div class="screen">
+    <div class="bar"><div class="t">Points</div><div class="av">AM</div></div>
+    <div class="body">
+      <div class="card" style="background:linear-gradient(120deg,#ff7643,#ffa53e);color:#fff;border:0;padding:18px">
+        <div style="font-size:12px;opacity:.9">Total points</div>
+        <div class="row"><div style="font-size:40px;font-weight:700">1,250</div><div class="pill" style="background:rgba(255,255,255,.25);color:#fff">Ranking #12</div></div>
+      </div>
+      <div class="card" style="padding:4px 14px">
+        <div class="row" style="padding:10px 0;border-bottom:1px solid var(--line)"><div><div style="font-weight:700;font-size:14px">Beverage taste test</div><div class="muted">Completed · 9 Dec</div></div><span class="pill p-gr">+50</span></div>
+        <div class="row" style="padding:10px 0;border-bottom:1px solid var(--line)"><div><div style="font-weight:700;font-size:14px">Focus group · Session 2</div><div class="muted">Attended · 4 Dec</div></div><span class="pill p-gr">+120</span></div>
+        <div class="row" style="padding:10px 0;border-bottom:1px solid var(--line)"><div><div style="font-weight:700;font-size:14px">Household budget survey</div><div class="muted">Completed · 1 Dec</div></div><span class="pill p-gr">+40</span></div>
+        <div class="row" style="padding:10px 0"><div><div style="font-weight:700;font-size:14px">Profile completed</div><div class="muted">Bonus · 28 Nov</div></div><span class="pill p-gr">+100</span></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<div class="logo"><div class="mark"></div><span>COMMUNITY</span></div>
+
+<script>
+  var id = (location.hash || '#s1').slice(1);
+  document.getElementById(id).classList.add('on');
+</script>
+</body>
+</html>
